@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Stay organized, stay ahead</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="glass-sidebar sidebar">
+            <div class="sidebar-header">
+                <h1 class="app-title">TaskFlow</h1>
+                <p class="app-subtitle">Stay organized, stay ahead</p>
+            </div>
+
+            <button class="btn-primary new-task-btn" id="newTaskBtn">
+                <span class="icon">+</span>
+                <span>New Task</span>
+            </button>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-filter="all">
+                    <span class="icon">📋</span>
+                    <span>All Tasks</span>
+                    <span class="nav-count" id="count-all">0</span>
+                </button>
+                <button class="nav-item" data-filter="today">
+                    <span class="icon">📅</span>
+                    <span>Today</span>
+                    <span class="nav-count" id="count-today">0</span>
+                </button>
+                <button class="nav-item" data-filter="upcoming">
+                    <span class="icon">📆</span>
+                    <span>Upcoming</span>
+                    <span class="nav-count" id="count-upcoming">0</span>
+                </button>
+                <button class="nav-item" data-filter="completed">
+                    <span class="icon">✓</span>
+                    <span>Completed</span>
+                    <span class="nav-count" id="count-completed">0</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p class="total-tasks" id="totalTasks">0 total tasks</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-header">
+                <h2 class="section-title" id="sectionTitle">All Tasks</h2>
+                <p class="section-subtitle" id="sectionSubtitle">0 tasks</p>
+            </div>
+
+            <div class="task-list-container" id="taskListContainer">
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon">📋</div>
+                    <p class="empty-text">No tasks here</p>
+                    <p class="empty-subtext">Add a new task to get started</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Task Details Panel -->
+        <aside class="glass-sidebar task-details" id="taskDetails">
+            <div class="task-details-header">
+                <h3 class="task-details-title">Task Details</h3>
+                <button class="btn-ghost close-btn" id="closeDetailsBtn">✕</button>
+            </div>
+            <div class="task-details-content" id="taskDetailsContent">
+                <p class="placeholder-text">Select a task to view details</p>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Add Task Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="glass-card modal" id="addTaskModal">
+            <div class="modal-header">
+                <h2 class="modal-title">Create New Task</h2>
+                <button class="btn-ghost close-btn" id="closeModalBtn">✕</button>
+            </div>
+            <form class="modal-form" id="addTaskForm">
+                <div class="form-group">
+                    <label class="form-label">Title</label>
+                    <input type="text" class="input-glass" id="taskTitle" placeholder="What needs to be done?" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description (optional)</label>
+                    <textarea class="input-glass" id="taskDescription" rows="3" placeholder="Add more details..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Priority</label>
+                    <div class="priority-buttons">
+                        <button type="button" class="priority-btn" data-priority="low">
+                            <span class="priority-dot priority-low"></span>
+                            <span>Low</span>
+                        </button>
+                        <button type="button" class="priority-btn active" data-priority="medium">
+                            <span class="priority-dot priority-medium"></span>
+                            <span>Medium</span>
+                        </button>
+                        <button type="button" class="priority-btn" data-priority="high">
+                            <span class="priority-dot priority-high"></span>
+                            <span>High</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Due Date (optional)</label>
+                    <div class="date-input-wrapper">
+                        <span class="date-icon">📅</span>
+                        <input type="date" class="input-glass date-input" id="taskDueDate">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-ghost cancel-btn" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn-primary create-btn">Create Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
